@@ -56,3 +56,17 @@
   tn.addEventListener('click', function(){ go(i+1); auto(); });
   render(); auto();
 })();
+
+/* opening sequence (top page, once per visit) */
+(function(){
+  if (!document.querySelector('.hero')) return;
+  try { if (sessionStorage.getItem('ccIntro')) return; sessionStorage.setItem('ccIntro','1'); } catch(e){}
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var el = document.createElement('div');
+  el.className = 'intro';
+  el.innerHTML = '<div class="fl"></div><img class="lg" src="assets/emblem-white.png" alt=""><div class="ib"></div><div class="ih"></div>';
+  document.body.appendChild(el);
+  document.documentElement.style.overflow = 'hidden';
+  setTimeout(function(){ el.classList.add('out'); }, 2900);
+  setTimeout(function(){ el.remove(); document.documentElement.style.overflow = ''; }, 4000);
+})();
