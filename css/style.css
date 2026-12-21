@@ -432,3 +432,4 @@ input[type=checkbox]{accent-color:#fff;width:16px;height:16px;flex:none}
 /* line never crosses the emblem; emblem sits on top */
 .intro .trw{position:absolute;inset:0;z-index:1;--r:calc(min(260px,56vw)/2 + 14px);-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px))}
 .intro .lg{z-index:2}
+.gal{margin-top:90px}
