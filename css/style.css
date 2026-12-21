@@ -399,3 +399,9 @@ input[type=checkbox]{accent-color:#fff;width:16px;height:16px;flex:none}
 .mosaic .t15{grid-column:1/3;grid-row:5/7}
 .mosaic .t20{grid-column:span 2;aspect-ratio:auto}
 @media(max-width:900px){.mosaic .t1,.mosaic .t8,.mosaic .t15{grid-column:1/3;grid-row:auto}.mosaic .t20{grid-column:auto;aspect-ratio:1}}
+
+/* gallery: 17 tiles */
+.mosaic .t20{grid-column:auto;aspect-ratio:1}
+.mosaic .t16{grid-column:3/6;grid-row:5;aspect-ratio:auto}
+.mosaic .t17{grid-column:3/6;grid-row:6;aspect-ratio:auto}
+@media(max-width:900px){.mosaic .t16,.mosaic .t17{grid-column:auto;grid-row:auto;aspect-ratio:1}}
