@@ -424,8 +424,7 @@ input[type=checkbox]{accent-color:#fff;width:16px;height:16px;flex:none}
 .intro{position:fixed;inset:0;z-index:9999;background:#292B35;overflow:hidden;transition:opacity 1s ease}
 .intro.out{opacity:0;pointer-events:none}
 .intro .tr,.intro .hd2{position:absolute;top:50%;left:0;height:2px;margin-top:-1px;will-change:transform,width}
-.intro .tr{width:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.22))}
-.intro .hd2{width:420px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9) 92%,#fff);transform:translateX(-420px)}
-.intro .hd2::after{content:"";position:absolute;right:-30px;top:-14px;width:160px;height:30px;background:radial-gradient(ellipse at 70% 50%,rgba(255,255,255,.85),rgba(255,255,255,.25) 35%,rgba(255,255,255,0) 70%);filter:blur(5px)}
+.intro .tr{width:0;background:#fff}
+.intro .hd2{display:none}
 .intro .lg{position:absolute;left:50%;top:50%;width:min(260px,56vw);transform:translate(-50%,-50%);clip-path:inset(-10% 100% -10% 0);-webkit-clip-path:inset(-10% 100% -10% 0)}
 @media(prefers-reduced-motion:reduce){.intro{display:none}}

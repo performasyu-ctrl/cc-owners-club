@@ -75,7 +75,7 @@
     var e = Math.pow(p, 1.9);
     var x = -T + (W + 2 * T) * e;
     hd.style.transform = 'translateX(' + x + 'px)';
-    tr.style.width = Math.max(0, Math.min(W, x + T * 0.1)) + 'px';
+    tr.style.width = Math.max(0, Math.min(W, x + T)) + 'px';
     var r = lg.getBoundingClientRect(), lw = r.width || 260, left = (W - lw) / 2;
     var rev = Math.max(0, Math.min(1, (x + T - left) / lw));
     lg.style.clipPath = lg.style.webkitClipPath = 'inset(-10% ' + ((1 - rev) * 100) + '% -10% 0)';
