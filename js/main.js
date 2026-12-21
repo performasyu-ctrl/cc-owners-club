@@ -57,16 +57,34 @@
   render(); auto();
 })();
 
-/* opening sequence (top page, once per visit) */
+/* opening sequence (top page, once per visit): a light streak passes, revealing the emblem */
 (function(){
   if (!document.querySelector('.hero')) return;
   try { if (sessionStorage.getItem('ccIntro')) return; sessionStorage.setItem('ccIntro','1'); } catch(e){}
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var el = document.createElement('div');
   el.className = 'intro';
-  el.innerHTML = '<div class="fl"></div><img class="lg" src="assets/emblem-white.png" alt=""><div class="ib"></div><div class="ih"></div>';
+  el.innerHTML = '<div class="tr"></div><img class="lg" src="assets/emblem-white.png" alt=""><div class="hd2"></div>';
   document.body.appendChild(el);
   document.documentElement.style.overflow = 'hidden';
-  setTimeout(function(){ el.classList.add('out'); }, 2900);
-  setTimeout(function(){ el.remove(); document.documentElement.style.overflow = ''; }, 4000);
+  var tr = el.querySelector('.tr'), hd = el.querySelector('.hd2'), lg = el.querySelector('.lg');
+  var W = innerWidth, T = 420, D = window.__introDur || 2100, t0 = null;
+  function frame(ts){
+    if (t0 === null) t0 = ts;
+    var p = Math.min(1, (ts - t0) / D);
+    var e = Math.pow(p, 1.9);
+    var x = -T + (W + 2 * T) * e;
+    hd.style.transform = 'translateX(' + x + 'px)';
+    tr.style.width = Math.max(0, Math.min(W, x + T * 0.1)) + 'px';
+    var r = lg.getBoundingClientRect(), lw = r.width || 260, left = (W - lw) / 2;
+    var rev = Math.max(0, Math.min(1, (x + T - left) / lw));
+    lg.style.clipPath = lg.style.webkitClipPath = 'inset(-10% ' + ((1 - rev) * 100) + '% -10% 0)';
+    if (p < 1) requestAnimationFrame(frame);
+    else {
+      lg.style.clipPath = lg.style.webkitClipPath = 'none';
+      setTimeout(function(){ el.classList.add('out'); }, 450);
+      setTimeout(function(){ el.remove(); document.documentElement.style.overflow = ''; }, 1600);
+    }
+  }
+  requestAnimationFrame(frame);
 })();
