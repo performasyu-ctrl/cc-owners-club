@@ -64,7 +64,7 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var el = document.createElement('div');
   el.className = 'intro';
-  el.innerHTML = '<div class="tr"></div><img class="lg" src="assets/emblem-white.png" alt=""><div class="hd2"></div>';
+  el.innerHTML = '<div class="trw"><div class="tr"></div></div><img class="lg" src="assets/emblem-white.png" alt=""><div class="hd2"></div>';
   document.body.appendChild(el);
   document.documentElement.style.overflow = 'hidden';
   var tr = el.querySelector('.tr'), hd = el.querySelector('.hd2'), lg = el.querySelector('.lg');
