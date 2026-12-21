@@ -68,7 +68,7 @@
   document.body.appendChild(el);
   document.documentElement.style.overflow = 'hidden';
   var tr = el.querySelector('.tr'), hd = el.querySelector('.hd2'), lg = el.querySelector('.lg');
-  var W = innerWidth, T = 420, D = window.__introDur || 2100, t0 = null;
+  var W = innerWidth, T = 420, D = window.__introDur || 3300, t0 = null;
   function frame(ts){
     if (t0 === null) t0 = ts;
     var p = Math.min(1, (ts - t0) / D);
