@@ -1,0 +1,58 @@
+(function(){
+  // フォーム送信先(Formrun / Googleフォーム中継 / 自社API など)。空欄の間は「プレビュー動作」になります。
+  var FORM_ENDPOINT = '';
+
+  var hd = document.querySelector('.hd');
+  function onScroll(){ if (hd) hd.classList.toggle('sc', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  var b = document.querySelector('.burger'), n = document.querySelector('.nav');
+  if (b && n) {
+    b.addEventListener('click', function(){ b.classList.toggle('open'); n.classList.toggle('open'); });
+    n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ b.classList.remove('open'); n.classList.remove('open'); }); });
+  }
+
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .1 });
+    els.forEach(function(e){ io.observe(e); });
+  } else { els.forEach(function(e){ e.classList.add('in'); }); }
+
+  document.querySelectorAll('form.js-form').forEach(function(f){
+    f.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var ok = f.querySelector('.alert');
+      var btn = f.querySelector('button[type=submit]');
+      function done(msg){ ok.textContent = msg; ok.classList.add('show'); ok.scrollIntoView({behavior:'smooth', block:'center'}); if (btn) btn.disabled = false; }
+      if (btn) btn.disabled = true;
+      if (!FORM_ENDPOINT) { done('【プレビュー】現在は送信先が未設定のため、送信されていません。公開時に送信先を設定します。'); return; }
+      fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+        .then(function(r){ if (!r.ok) throw 0; f.reset(); done('送信が完了しました。担当者より3営業日以内にご連絡いたします。'); })
+        .catch(function(){ done('送信に失敗しました。お手数ですが時間をおいて再度お試しください。'); });
+    });
+  });
+})();
+
+(function(){
+  var box = document.querySelector('.asl'); if (!box) return;
+  var sl = box.querySelectorAll('.sl'), N = sl.length, i = 0, t;
+  var tp = box.querySelector('.tp'), tn = box.querySelector('.tn');
+  function bg(k){ return sl[(k + N) % N].style.backgroundImage; }
+  function render(){
+    var h = Math.floor(N/2);
+    sl.forEach(function(e,k){
+      var off = ((k - i + N + h) % N) - h;
+      e.style.transition = Math.abs(off) > 1 ? 'none' : '';
+      e.style.transform = 'translateX(' + (Math.max(-1, Math.min(1, off)) * 100) + '%)';
+      e.classList.toggle('on', off === 0);
+    });
+    tp.style.backgroundImage = bg(i-1); tn.style.backgroundImage = bg(i+1);
+  }
+  function go(n){ i = (n + N) % N; render(); }
+  function auto(){ clearInterval(t); t = setInterval(function(){ go(i+1); }, 7000); }
+  tp.addEventListener('click', function(){ go(i-1); auto(); });
+  tn.addEventListener('click', function(){ go(i+1); auto(); });
+  render(); auto();
+})();
