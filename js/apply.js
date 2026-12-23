@@ -44,40 +44,92 @@
     });
   });
 
-  // 写真は端末側で縮小して送る(位置情報などの付帯データも消える)
+  // 写真は枠の中で位置と大きさを調整し、その見た目のまま縮小して送る
+  var SIZE = { car: [1600, 1000], face: [800, 800], logo: [1200, 600] };
   form.querySelectorAll('.up').forEach(function (u) {
     var key = u.dataset.key;
-    u.querySelector('input').addEventListener('change', function () {
+    var input = u.querySelector('input[type=file]');
+    var pv = u.querySelector('.pv');
+    var cv = document.createElement('canvas');
+    cv.width = SIZE[key][0];
+    cv.height = SIZE[key][1];
+    var tools = document.createElement('span');
+    tools.className = 'tools';
+    tools.innerHTML = '<small>ドラッグで位置を調整</small><input type="range" step="0.01" aria-label="拡大・縮小"><button type="button">写真を変える</button>';
+    var range = tools.querySelector('input');
+    range.min = key === 'logo' ? 0.5 : 1;
+    range.max = 4;
+    var st = null;
+    var drag = null;
+
+    function draw() {
+      var w = cv.width, h = cv.height;
+      var base = (key === 'logo' ? Math.min : Math.max)(w / st.img.width, h / st.img.height);
+      var iw = st.img.width * base * st.z, ih = st.img.height * base * st.z;
+      // 写真は枠からはみ出した分だけ動かせる(ロゴは自由に)
+      var mx = key === 'logo' ? w / 2 : (iw - w) / 2, my = key === 'logo' ? h / 2 : (ih - h) / 2;
+      st.x = Math.max(-mx, Math.min(mx, st.x));
+      st.y = Math.max(-my, Math.min(my, st.y));
+      var g = cv.getContext('2d');
+      g.clearRect(0, 0, w, h);
+      g.drawImage(st.img, (w - iw) / 2 + st.x, (h - ih) / 2 + st.y, iw, ih);
+    }
+
+    input.addEventListener('change', function () {
       var f = this.files[0];
       if (!f) return;
-      var url = URL.createObjectURL(f);
+      var src = URL.createObjectURL(f);
       var img = new Image();
       pending++;
       img.onload = function () {
-        var max = key === 'logo' ? 1200 : 1800;
-        var s = Math.min(1, max / Math.max(img.width, img.height));
-        var c = document.createElement('canvas');
-        c.width = Math.max(1, Math.round(img.width * s));
-        c.height = Math.max(1, Math.round(img.height * s));
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        var type = key === 'logo' ? 'image/png' : 'image/jpeg';
-        var data = c.toDataURL(type, 0.86);
-        files[key] = { type: type, data: data.split(',')[1] };
-        u.querySelector('.pv').style.backgroundImage = 'url(' + data + ')';
+        pending--;
+        URL.revokeObjectURL(src);
+        st = { img: img, z: 1, x: 0, y: 0 };
+        range.value = 1;
+        draw();
+        pv.appendChild(cv);
+        u.appendChild(tools);
         u.classList.add('set');
         u.classList.remove('bad');
-        URL.revokeObjectURL(url);
-        pending--;
+        err.textContent = '';
+        files[key] = function () {
+          var type = key === 'logo' ? 'image/png' : 'image/jpeg';
+          return { type: type, data: cv.toDataURL(type, 0.86).split(',')[1] };
+        };
       };
       img.onerror = function () {
         pending--;
-        delete files[key];
-        u.classList.remove('set');
-        u.querySelector('.pv').style.backgroundImage = '';
+        URL.revokeObjectURL(src);
         err.textContent = 'この写真は読み込めませんでした。JPEGかPNGの写真をお選びください。';
       };
-      img.src = url;
+      img.src = src;
     });
+
+    range.addEventListener('input', function () {
+      var z = Number(range.value);
+      st.x *= z / st.z;
+      st.y *= z / st.z;
+      st.z = z;
+      draw();
+    });
+    tools.querySelector('button').addEventListener('click', function () { input.value = ''; input.click(); });
+    // 調整中は枠を押しても写真の選び直しにならないようにする
+    u.addEventListener('click', function (e) {
+      if (st && e.target !== input && !e.target.closest('button') && e.target !== range) e.preventDefault();
+    });
+    cv.addEventListener('pointerdown', function (e) {
+      drag = { x: e.clientX, y: e.clientY };
+      cv.setPointerCapture(e.pointerId);
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var k = cv.width / cv.getBoundingClientRect().width;
+      st.x += (e.clientX - drag.x) * k;
+      st.y += (e.clientY - drag.y) * k;
+      drag = { x: e.clientX, y: e.clientY };
+      draw();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { cv.addEventListener(n, function () { drag = null; }); });
   });
 
   form.addEventListener('submit', function (e) {
@@ -91,7 +143,8 @@
     if (miss.length) { err.textContent = miss.join('と') + 'をお選びください。'; return; }
     if (!form.checkValidity()) { form.reportValidity(); return; }
     if (!ENDPOINT) { err.textContent = '現在は受付の準備中のため、まだ送信できません。'; return; }
-    var data = { files: files };
+    var data = { files: {} };
+    Object.keys(files).forEach(function (k) { data.files[k] = files[k](); });
     new FormData(form).forEach(function (v, k) { data[k] = v; });
     btn.disabled = true;
     btn.textContent = '送信しています…';
