@@ -88,3 +88,72 @@
   }
   requestAnimationFrame(frame);
 })();
+
+// メンバー紹介:自動で流しつつ、スワイプ・ドラッグで左右に動かせる
+(function () {
+  var box = document.querySelector('.mq');
+  if (!box) return;
+  var track = box.querySelector('.mq-track');
+  var items = Array.prototype.slice.call(track.children);
+  var n = items.length / 2; // HTMLには同じ並びが2回入っている
+  if (!n || n % 1) return;
+  items.slice(0, n).forEach(function (el) { // 左右どちらにも送れるよう3周分にする
+    var c = el.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.tabIndex = -1;
+    track.appendChild(c);
+  });
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hover = false, touching = false, drag = null, moved = 0, wait = 0, pos = 0, last = 0;
+  function loop() { return track.children[n].offsetLeft - track.children[0].offsetLeft; }
+  function wrap() {
+    var w = loop(), x = box.scrollLeft;
+    if (x < w * 0.5) box.scrollLeft = x + w;
+    else if (x >= w * 1.5) box.scrollLeft = x - w;
+  }
+  box.scrollLeft = pos = loop();
+  requestAnimationFrame(function tick(t) {
+    var dt = Math.min(50, t - (last || t));
+    last = t;
+    if (!still && !hover && !touching && !drag && t > wait) {
+      if (Math.abs(box.scrollLeft - pos) > 2) pos = box.scrollLeft;
+      var w = loop();
+      pos += w / 70000 * dt;
+      if (pos >= w * 1.5) pos -= w;
+      else if (pos < w * 0.5) pos += w;
+      box.scrollLeft = pos;
+    }
+    requestAnimationFrame(tick);
+  });
+  box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+  box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
+  box.addEventListener('touchstart', function () { touching = true; wrap(); }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (name) {
+    box.addEventListener(name, function () { touching = false; wait = performance.now() + 2000; }, { passive: true });
+  });
+  // 指を離したあとの慣性が止まってから、位置を中央の周へ戻す
+  var timer;
+  box.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!touching && !drag) wrap(); }, 150);
+    if (performance.now() < wait) wait = performance.now() + 1500;
+  }, { passive: true });
+  box.addEventListener('pointerdown', function (e) {
+    moved = 0;
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    wrap();
+    drag = { x: e.clientX };
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var d = e.clientX - drag.x;
+    drag.x = e.clientX;
+    moved += Math.abs(d);
+    box.scrollLeft -= d;
+    if (moved > 5) box.classList.add('drag');
+  });
+  window.addEventListener('pointerup', function () { drag = null; box.classList.remove('drag'); });
+  box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  // ドラッグした直後は、個人ページへ移動しない
+  box.addEventListener('click', function (e) { if (moved > 5) e.preventDefault(); moved = 0; }, true);
+})();

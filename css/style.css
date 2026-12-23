@@ -476,3 +476,10 @@ input[type=checkbox]{accent-color:#fff;width:16px;height:16px;flex:none}
 /* 横長タイルは車が切れないよう下寄せ */
 .gal .t13{background-position:center 82%}
 .gal .t14{background-position:center 86%}
+
+/* メンバー紹介:指やマウスで左右に動かせる */
+.mq{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.mq::-webkit-scrollbar{display:none}
+.mq.drag{cursor:grabbing}
+.mq .mq-track{animation:none}
+.mq .mi{-webkit-user-drag:none;user-select:none}
