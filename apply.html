@@ -16,12 +16,12 @@
 <nav class="nav"><a href="about.html">About</a><a href="members.html">Members</a><a href="activities.html">Activities</a><a href="news.html">News</a><a href="membership.html">Membership</a><a href="contact.html">Contact</a><a class="btn red" href="register.html">Register</a></nav>
 </div></header>
 <div class="pg"><div class="wrap"><h1>Member Profile</h1><p>メンバーページ掲載のお申し込み</p></div></div><main><section style="padding-top:20px"><div class="narrow">
-<p class="lead rv">写真と、ひと言をお送りください。<br>ページは事務局でお仕立てします。<br><small>所要時間はおよそ3分です。</small></p>
+<p class="lead rv">所要時間はおよそ3分です。</p>
 <form id="apply" class="rv" novalidate>
 <div class="ups">
-<label class="up" data-key="car" data-req="1"><input type="file" accept="image/*"><span class="pv"><b>＋</b><small>タップして選ぶ</small></span><span class="nm">愛車の写真<i>必須</i></span><span class="ht">横向きの写真がおすすめです</span></label>
-<label class="up" data-key="face" data-req="1"><input type="file" accept="image/*"><span class="pv"><b>＋</b><small>タップして選ぶ</small></span><span class="nm">ご本人の写真<i>必須</i></span><span class="ht">胸から上が写ったもの</span></label>
-<label class="up" data-key="logo"><input type="file" accept="image/*"><span class="pv"><b>＋</b><small>タップして選ぶ</small></span><span class="nm">会社のロゴ<i class="opt">任意</i></span><span class="ht">なければ空欄で構いません</span></label>
+<label class="up" data-key="car" data-req="1"><input type="file" accept="image/*"><span class="pv"><b>＋</b><small>タップして選ぶ</small></span><span class="nm">愛車の写真<i>必須</i></span></label>
+<label class="up" data-key="face" data-req="1"><input type="file" accept="image/*"><span class="pv"><b>＋</b><small>タップして選ぶ</small></span><span class="nm">ご本人の写真<i>必須</i></span></label>
+<label class="up" data-key="logo"><input type="file" accept="image/*"><span class="pv"><b>＋</b><small>タップして選ぶ</small></span><span class="nm">会社のロゴ<i class="opt">任意</i></span></label>
 </div>
 <div class="row"><label for="f-name">お名前<i>必須</i></label><input id="f-name" name="name" type="text" placeholder="山田 太郎" autocomplete="name" maxlength="200" required></div>
 <div class="row"><label for="f-roman">ローマ字表記<i class="opt">任意</i></label><input id="f-roman" name="roman" type="text" placeholder="Taro Yamada" autocomplete="" maxlength="200"></div>
@@ -29,14 +29,14 @@
 <div class="row"><label for="f-title">役職<i>必須</i></label><input id="f-title" name="title" type="text" placeholder="代表取締役" autocomplete="organization-title" maxlength="200" required></div>
 <div class="row"><label for="f-car">愛車<i>必須</i></label><input id="f-car" name="car" type="text" placeholder="アルファロメオ ジュリエッタ(分かる範囲で)" autocomplete="" maxlength="200" required></div>
 <div class="row"><label for="f-years">オーナー歴<i class="opt">任意</i></label><select id="f-years" name="years"><option value="">選択してください</option><option>1年未満</option><option>1年</option><option>2年</option><option>3年</option><option>4年</option><option>5年</option><option>6〜9年</option><option>10年以上</option></select></div>
-<div class="row"><label for="f-story">愛車への想い<i>必須</i></label><p class="ht">箇条書きや、ひと言でも大丈夫です。文章は事務局で整え、公開前にご確認いただきます。</p><div class="chips"><button type="button" data-q="好きになったきっかけ">好きになったきっかけ</button><button type="button" data-q="この車を選んだ理由">この車を選んだ理由</button><button type="button" data-q="いちばん好きなところ">いちばん好きなところ</button><button type="button" data-q="これからしたいこと">これからしたいこと</button></div><textarea id="f-story" name="story" required maxlength="2000" placeholder="例:小学生の頃から憧れていた車です。"></textarea></div>
-<div class="row"><label for="f-url">会社のホームページ<i class="opt">ある方のみ</i></label><p class="ht">ある方はURLをご入力ください。事業内容はこちらで拝見してご用意します。</p><input id="f-url" name="url" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="https://"></div>
-<div class="row" id="biz"><label for="f-business">事業内容<i>必須</i></label><p class="ht">ホームページがない方はご記入ください。ひと言でも大丈夫です。</p><textarea id="f-business" name="business" required maxlength="1000" placeholder="例:都内を中心に、住宅の設計と施工を行っています。"></textarea></div>
+<div class="row"><label for="f-story">愛車への想い<i>必須</i></label><div class="chips"><button type="button" data-q="好きになったきっかけ">好きになったきっかけ</button><button type="button" data-q="この車を選んだ理由">この車を選んだ理由</button><button type="button" data-q="いちばん好きなところ">いちばん好きなところ</button><button type="button" data-q="これからしたいこと">これからしたいこと</button></div><textarea id="f-story" name="story" required maxlength="2000" placeholder="箇条書きでも大丈夫です"></textarea></div>
+<div class="row"><label for="f-url">会社のホームページ<i class="opt">ある方のみ</i></label><input id="f-url" name="url" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="https://"></div>
+<div class="row" id="biz"><label for="f-business">事業内容<i>必須</i></label><textarea id="f-business" name="business" required maxlength="1000" placeholder="ひと言でも大丈夫です"></textarea></div>
 <div class="row"><label for="f-instagram">Instagram<i class="opt">任意</i></label><input id="f-instagram" name="instagram" type="text" placeholder="@account" autocomplete="" maxlength="200"></div>
 <div class="row"><label for="f-email">メールアドレス(公開されません)<i>必須</i></label><input id="f-email" name="email" type="email" placeholder="" autocomplete="email" maxlength="200" required></div>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="agree row"><label><input type="checkbox" name="consent" required><span>写真・お名前・会社名などをクラブのサイトに掲載することに同意します。<a href="privacy.html" target="_blank">プライバシーポリシー</a></span></label></div>
-<p class="ht">車のナンバーは、公開前に事務局で隠します。</p>
+
 <p class="err" role="alert"></p>
 <p class="more"><button class="btn red" type="submit">この内容で送る</button></p>
 </form>
