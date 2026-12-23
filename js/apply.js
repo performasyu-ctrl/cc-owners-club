@@ -14,9 +14,24 @@
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     Object.keys(saved).forEach(function (k) { if (form.elements[k]) form.elements[k].value = saved[k]; });
   } catch (e) {}
+  // ホームページがない方だけ事業内容を書いてもらう
+  var url = form.elements.url;
+  var biz = document.getElementById('biz');
+  function toggleBiz() {
+    var has = url.value.trim() !== '';
+    biz.hidden = has;
+    form.elements.business.required = !has;
+  }
+  url.addEventListener('input', toggleBiz);
+  url.addEventListener('change', function () {
+    var v = url.value.trim();
+    if (v && !/^https?:\/\//i.test(v)) url.value = 'https://' + v;
+  });
+  toggleBiz();
+
   form.addEventListener('input', function () {
     var d = {};
-    ['name', 'roman', 'company', 'title', 'car', 'years', 'story', 'url', 'instagram', 'email'].forEach(function (k) { d[k] = form.elements[k].value; });
+    ['name', 'roman', 'company', 'title', 'car', 'years', 'story', 'url', 'business', 'instagram', 'email'].forEach(function (k) { d[k] = form.elements[k].value; });
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
   });
 
