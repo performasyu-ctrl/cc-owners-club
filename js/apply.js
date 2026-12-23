@@ -101,7 +101,6 @@
         if (!r.ok) throw new Error();
         try { localStorage.removeItem(KEY); } catch (x) {}
         form.hidden = true;
-        document.querySelector('.lead').hidden = true;
         document.querySelector('.thanks').hidden = false;
         window.scrollTo(0, 0);
       })
