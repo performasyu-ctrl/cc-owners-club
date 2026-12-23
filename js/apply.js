@@ -1,6 +1,6 @@
 (function () {
-  // Google Apps Script のウェブアプリURL(…/exec)。空の間は送信できません。
-  var ENDPOINT = '';
+  // Google Apps Script のウェブアプリURL(…/exec)。
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxq0Fj0FCgby3-r_sRv45Gdagr7D8oNf64J7W61X5CMLfJyjmeJ2-r8Z8hR7r73ooJeFw/exec';
   var KEY = 'ccApplyDraft';
   var form = document.getElementById('apply');
   if (!form) return;
