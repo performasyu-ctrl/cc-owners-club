@@ -472,3 +472,7 @@ input[type=checkbox]{accent-color:#fff;width:16px;height:16px;flex:none}
 #apply .more{text-align:center}
 .thanks{text-align:center;padding:80px 0;line-height:2.4}
 @media(max-width:600px){.ups{grid-template-columns:1fr 1fr}.up[data-key=car]{grid-column:1/-1}.up[data-key=car] .pv{aspect-ratio:16/10}}
+
+/* 横長タイルは車が切れないよう下寄せ */
+.gal .t13{background-position:center 82%}
+.gal .t14{background-position:center 86%}
